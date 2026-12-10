@@ -1,0 +1,6 @@
+BANK DEBTS - ANDROID JAVA
+Package: com.bankdebts.app
+Min Android: 6.0 (API 23)
+Language: Java
+Database: SQLite local
+Email OTP backend: Firebase Cloud Functions + SMTP (requires configuration)
