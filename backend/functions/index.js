@@ -11,7 +11,7 @@ const secret = process.env.OTP_SECRET || '';
 const emailHash = email => crypto.createHash('sha256').update(email.toLowerCase()).digest('hex');
 const codeHash = (email, code) => crypto.createHmac('sha256', secret).update(email.toLowerCase() + ':' + code).digest('hex');
 
-exports.emailOtp = onRequest({ cors: true, secrets: [] }, async (req, res) => {
+exports.emailOtp = onRequest({ cors: true, region: process.env.FUNCTION_REGION || 'us-central1' }, async (req, res) => {
   res.set('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false, message: 'طريقة الطلب غير مدعومة' });
   if (!secret || !process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.MAIL_FROM)
